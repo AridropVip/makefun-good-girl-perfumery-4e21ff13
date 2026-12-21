@@ -62,6 +62,11 @@ def check_recipe(text):
     for required in ("macerate", "3 weeks", "patch-test", "24 hours"):
         if required not in lowered:
             raise ValueError(f"missing step: {required}")
+    # The floral heart must outweigh the sweet base, as the brief asks.
+    floral = GRAMS["tuberose"] + GRAMS["jasmine sambac"]
+    base = GRAMS["almond"] + GRAMS["tonka bean"] + GRAMS["vanilla"]
+    if floral <= base:
+        raise ValueError("floral heart must lead the sweet base")
     return text
 
 
